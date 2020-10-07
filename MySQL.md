@@ -34,9 +34,9 @@ create table log (
     -> browser_string varchar(256) not null,
     -> results varchar(64) not null );
 ```
-Посмотреть таблицу БД
+Посмотреть таблицу `log` в БД
 ```sql
-describe table_name;
+describe log;
 ```
 
 Выход из консоли
