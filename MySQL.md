@@ -1,5 +1,10 @@
 ## MySQL 8
 
+Для Windows указать путь к MySQL в переменной PATH
+```
+...;C:\Program Files\MySQL\MySQL Server 8.0\bin
+```
+
 Создать БД
 ```sql
 CREATE DATABASE db_name;
