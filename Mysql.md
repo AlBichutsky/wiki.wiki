@@ -12,3 +12,7 @@ CREATE USER 'user_name'@'%' IDENTIFIED BY 'password';
 ```sql
 GRANT ALL PRIVILEGES ON db_name.* TO 'user_name'@'%' WITH GRANT OPTION;
 ``` 
+Выход из консоли
+```sql
+quit
+```
