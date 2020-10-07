@@ -5,7 +5,7 @@
 ...;C:\Program Files\MySQL\MySQL Server 8.0\bin
 ```
 Подключиться к БД
-```sql
+```bash
 mysql -u user_name -p db_name
 ```
 
