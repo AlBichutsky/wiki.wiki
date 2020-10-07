@@ -23,7 +23,7 @@ CREATE USER 'user_name'@'%' IDENTIFIED BY 'password';
 ```sql
 GRANT ALL PRIVILEGES ON db_name.* TO 'user_name'@'%' WITH GRANT OPTION;
 ``` 
-Создать таблицу в БД
+Пример создания таблицы log в БД
 ```sql
 create table log (
     -> id int auto_increment primary key,
@@ -33,6 +33,10 @@ create table log (
     -> ip varchar(16) not null,
     -> browser_string varchar(256) not null,
     -> results varchar(64) not null );
+```
+Посмотреть таблицу БД
+```sql
+describe table_name;
 ```
 
 Выход из консоли
