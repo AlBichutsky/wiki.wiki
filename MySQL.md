@@ -1,8 +1,12 @@
 ## MySQL 8
 
-Для Windows указать путь к MySQL в переменной PATH
+В Windows указать путь к MySQL в переменной PATH (среда пользователя) или Path (системная переменная)
 ```
 ...;C:\Program Files\MySQL\MySQL Server 8.0\bin
+```
+Подключиться к БД
+```sql
+mysql -u user_name -p db_name
 ```
 
 Создать БД
