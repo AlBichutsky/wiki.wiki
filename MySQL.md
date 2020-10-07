@@ -1,3 +1,5 @@
+## MySQL 8
+
 Создать БД
 ```sql
 CREATE DATABASE db_name;
