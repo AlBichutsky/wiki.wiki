@@ -11,7 +11,7 @@ mysql -u user_name -p db_name
 
 Создать БД
 ```sql
-CREATE DATABASE db_name;
+>mysql CREATE DATABASE db_name;
 ```
 
 Создать пользователя
