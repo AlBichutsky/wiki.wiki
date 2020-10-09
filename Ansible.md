@@ -6,6 +6,18 @@
 [webservers]
 host01 ansible_host=192.168.5.20 ansible_port=22 ansible_user=vagrant
 ```
+### файл `ansible.cfg`
+Для удобства в `ansible.cfg` определяем параметры по-умолчанию: путь к файлу реестра, имя пользователя и приватный ключ (если необходим) .  
+Файл должен находится в текущем каталоге. 
+```
+[defaults]
+inventory = hosts
+remote_user = vagrant
+```
+
+***
+
+### Проверка подключения Ansible к удаленному хосту (модуль `ping`)
 Проверяем соединение, используя модуль `ping`: 
 ```bash
 ansible host01 -i hosts -m ping
@@ -14,15 +26,7 @@ ansible host01 -i hosts -m ping
 ```bash
 ansible host1 -i hosts -m ping -vvvv
 ```
-
-### файл `ansible.cfg`
-Для удобства определяем путь к файлу реестра, имя пользователя и приватный ключ (если необходим) в `ansible.cfg` (должен быть создан в текущем каталоге):
-```
-[defaults]
-inventory = hosts
-remote_user = vagrant
-```
-Теперь можем проверить соединение, используя модуль `ping` уже без аргумента `-i hostname`:  
+Также можем проверить соединение, используя модуль `ping` без аргумента `-i hosts` (т.к. параметры по умолчанию заданы в `ansible.cfg`):  
 ```bash
 ansible host01 -m ping
 ```
@@ -31,14 +35,21 @@ ansible host01 -m ping
 ansible webservers -m ping
 ```
 
-Выполняем команду на удаленном хосте (вызывается модуль `command`):
+***
+
+### Выполнение команд на удаленном хосте (модуль `command`)
+
+Смотрим обновление лога:
 ```bash
 ansible host01 -a "tail /var/log/dmesg"
 ```
-Выполняем команду на удаленном хосте от имени `root`:
+Смотрим обновление лога от имени `root`:
 ```bash
 ansible host01 -b -a "tail /var/log/dmesg"
 ```
+***
+
+### Запуск `playbook`
 Выполняем сценарий:
 ```bash
 ansible-playbook имя.yml
