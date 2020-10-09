@@ -5,7 +5,7 @@
 ```
 host01 ansible_host=192.168.5.20 ansible_port=22 ansible_user=vagrant
 ```
-Устанавливаем соединение и вызываем модуль `ping`: 
+Проверяем соединение, используя модуль `ping`: 
 ```bash
 ansible host01 -i hosts -m ping
 ```
@@ -21,7 +21,7 @@ ansible host1 -i hosts -m ping -vvvv
 inventory = hosts
 remote_user = vagrant
 ```
-Теперь устанавливаем соединение и вызываем модуль `ping` без аргумента `-i hostname`:  
+Теперь проверяем соединение, используя модуль `ping` `-i hostname`:  
 ```bash
 ansible host01 -m ping
 ```
