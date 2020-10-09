@@ -4,7 +4,7 @@
 ```
 host01 ansible_host=192.168.5.20 ansible_port=22 ansible_user=vagrant
 ```
-Устанавливаем соединение с сервером `host01` и вызываем модуль `ping`.  
+Устанавливаем соединение и вызываем модуль `ping`.  
 ```bash
 ansible host01 -i hosts -m ping
 ```
