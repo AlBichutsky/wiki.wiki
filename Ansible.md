@@ -38,5 +38,9 @@ ansible host01 -a "tail /var/log/dmesg"
 Выполняем команду на удаленном хосте от имени `root`:
 ```bash
 ansible host01 -b -a "tail /var/log/dmesg"
+```
+Выполняем сценарий:
+```bash
+ansible-playbook имя.yml
 ``` 
 ***
