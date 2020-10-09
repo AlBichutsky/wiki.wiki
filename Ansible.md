@@ -21,7 +21,7 @@ ansible host1 -i hosts -m ping -vvvv
 inventory = hosts
 remote_user = vagrant
 ```
-Устанавливаем соединение и вызываем модуль `ping` без аргумента `-i hostname`:  
+Теперь устанавливаем соединение и вызываем модуль `ping` без аргумента `-i hostname`:  
 ```bash
 ansible host01 -m ping
 ```
