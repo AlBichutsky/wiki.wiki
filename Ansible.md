@@ -26,7 +26,7 @@ ansible host01 -i hosts -m ping
 ```bash
 ansible host1 -i hosts -m ping -vvvv
 ```
-Также можем проверить соединение, используя модуль `ping` без аргумента `-i hosts` (т.к. параметры по умолчанию заданы в `ansible.cfg`):  
+Также можем проверить соединение, используя модуль `ping` без аргумента `-i hosts` (если параметры по умолчанию заданы в `ansible.cfg`):  
 ```bash
 ansible host01 -m ping
 ```
