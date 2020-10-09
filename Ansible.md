@@ -23,10 +23,14 @@ remote_user = vagrant
 ```
 Устанавливаем соединение и вызываем модуль `ping` без аргумента `-i hostname`:  
 ```bash
-ansible host1 -m ping
+ansible host01 -m ping
 ```
-Выполняем команду на удаленном хосте:
+Выполняем команду на удаленном хосте (вызывается модуль `command`):
 ```bash
 ansible host01 -a "tail /var/log/dmesg"
 ```
+Выполняем команду на удаленном хосте от имени `root`:
+```bash
+ansible host01 -b -a "tail /var/log/dmesg"
+``` 
 ***
