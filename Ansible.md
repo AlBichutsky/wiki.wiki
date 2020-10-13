@@ -49,7 +49,7 @@ ansible host01 -b -a "tail /var/log/dmesg"
 ```
 ***
 
-### Запуск `playbook`
+## Запуск `playbook`
 Выполняем сценарий:
 ```bash
 ansible-playbook имя.yml
