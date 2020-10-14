@@ -40,11 +40,11 @@ ansible webservers -m ping
 ### Ad-hoc команды
 Выполняем команду на хосте:
 ```bash
-ansible host01 -a "tail /var/log/dmesg"
+ansible myhost -a "tail /var/log/dmesg"
 ```
 Выполняем команду на хосте от имени root:
 ```bash
-ansible host01 -b -a "tail /var/log/dmesg"
+ansible myhost -b -a "tail /var/log/dmesg"
 ```
 Получение фактов от хоста:
 ```bash
@@ -56,13 +56,13 @@ ansible myhost -m setup
 ### Запуск `playbook`
 Выполняем сценарий:
 ```bash
-ansible-playbook name.yml
+ansible-playbook name_of_playbook.yml
 ``` 
 ***
 
 ### Чтение документации по модулям Ansible  
 Ansible поставляется с утилитой командной строки `ansible-doc`, которая выводит документацию по модулям.  
-Пример, выводим документацию к модулю `yum`:  
+Пример вывода документации по модулю `yum`:  
 ```bash
 ansible-doc yum
 ```
