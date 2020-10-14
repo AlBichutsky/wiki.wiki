@@ -50,6 +50,10 @@ ansible myhost -b -a "tail /var/log/dmesg"
 ```bash
 ansible myhost -m setup
 ```
+Получение фактов от хоста с использованием фильтра:
+```bash
+ansible myhost -m setup -a 'filter=ansible_eth*'
+```
 
 ***
 
