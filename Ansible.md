@@ -56,7 +56,7 @@ ansible myhost -m setup
 ### Запуск `playbook`
 Выполняем сценарий:
 ```bash
-ansible-playbook имя.yml
+ansible-playbook name.yml
 ``` 
 ***
 
