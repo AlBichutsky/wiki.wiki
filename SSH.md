@@ -33,3 +33,14 @@ systemctl restart sshd
 ```bash
 ssh vagrant@192.158.5.20
 ```
+
+## Копирование по SSH
+
+Копирование файла с удаленного хоста на локальный хост
+```bash
+scp root@11.22.33.44:/home/user/file.tar.gz /opt
+```
+Копирование файла с локального хоста на удаленный хост
+```bash
+scp /opt/file.tar.gz root@11.22.33.44:/home/user
+```
