@@ -17,6 +17,7 @@ Be sure that you are in the same directory as the Vagrantfile when running these
 ### Подключение к VM
 - `vagrant ssh`           -- подключиться к виртуальной машине по SSH
 - `vagrant ssh <boxname>` -- Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
+- `vagrant ssh-config [name|id]` -- 
 
 ### Выключение VM
 - `vagrant halt`        -- остановить машину Vagrant
