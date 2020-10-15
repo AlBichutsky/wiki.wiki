@@ -4,7 +4,7 @@ Typing `vagrant` from the command line will display a list of all available comm
 Be sure that you are in the same directory as the Vagrantfile when running these commands!
 
 ### Создание VM
-- `vagrant init`           -- Инициализировать Vagrant с файлом Vagrantfile and ./.vagrant каталогом без указания образа дистрибутива. До запуска Vagrant, необходимо указать образ в Vagrantfile.
+- `vagrant init`           -- Инициализировать Vagrant с файлом Vagrantfile and ./.vagrant каталогом без указания vagrant box. До запуска Vagrant, необходимо указать образ в Vagrantfile.
 - `vagrant init <boxpath>` -- Инициализировать Vagrant с указанием образа дистрибутива (box). Для его поиска необходимо перейти в [public Vagrant box catalog](https://app.vagrantup.com/boxes/search). Когда вы найдете тот, который нужен, просто замените его имя на boxpath. Например, `vagrant init ubuntu/trusty64`.
 
 ### Запуск VM
@@ -15,22 +15,22 @@ Be sure that you are in the same directory as the Vagrantfile when running these
 - `vagrant reload --provision`  -- перезапустить виртуальную машину и принудительно выполнить провижн
 
 ### Подключение к VM
-- `vagrant ssh`           -- подключиться к виртуальной машине через SSH
-- `vagrant ssh <boxname>` -- If you give your box a name in your Vagrantfile, you can ssh into it with boxname. Works from any directory.
+- `vagrant ssh`           -- подключиться к виртуальной машине по SSH
+- `vagrant ssh <boxname>` -- Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
 
 ### Stopping a VM
-- `vagrant halt`        -- stops the vagrant machine
-- `vagrant suspend`     -- suspends a virtual machine (remembers state)
+- `vagrant halt`        -- остановить машину Vagrant
+- `vagrant suspend`     -- остановить виртуальную машину с сохранением состояния
 
 ### Cleaning Up a VM
-- `vagrant destroy`     -- stops and deletes all traces of the vagrant machine
-- `vagrant destroy -f`  -- same as above, without confirmation
+- `vagrant destroy`     -- остановить и удалить все следы Vagrant
+- `vagrant destroy -f`  -- остановить и удалить все следы Vagrant без подтверждения
 
 ### Boxes
-- `vagrant box list`              -- see a list of all installed boxes on your computer
-- `vagrant box add <name> <url>`  -- download a box image to your computer
-- `vagrant box outdated`          -- check for updates vagrant box update
-- `vagrant boxes remove <name>`   -- deletes a box from the machine
+- `vagrant box list`              -- посмотреть список всех установленных vagrant box компьютере
+- `vagrant box add <name> <url>`  -- скачать образ vagrant box на компьютер 
+- `vagrant box outdated`          -- проверить наличие обновлений vagrant box
+- `vagrant boxes remove <name>`   -- удалить box
 - `vagrant package`               -- packages a running virtualbox env in a reusable box
 
 ### Saving Progress
