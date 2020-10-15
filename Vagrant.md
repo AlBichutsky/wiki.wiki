@@ -4,18 +4,18 @@ Typing `vagrant` from the command line will display a list of all available comm
 Be sure that you are in the same directory as the Vagrantfile when running these commands!
 
 ### Создание VM
-- `vagrant init`           -- Инициализировать Vagrant с файлом Vagrantfile and ./.vagrant каталогом без указания образа дистрибутива. До запуска Vagrant, необходимо указать имидж Vagrantfile.
+- `vagrant init`           -- Инициализировать Vagrant с файлом Vagrantfile and ./.vagrant каталогом без указания образа дистрибутива. До запуска Vagrant, необходимо указать образ в Vagrantfile.
 - `vagrant init <boxpath>` -- Инициализировать Vagrant с указанием образа дистрибутива (box). Для его поиска необходимо перейти в [public Vagrant box catalog](https://app.vagrantup.com/boxes/search). Когда вы найдете тот, который нужен, просто замените его имя на boxpath. Например, `vagrant init ubuntu/trusty64`.
 
 ### Запуск VM
-- `vagrant up`                  -- запустить Vagrant (провижн происходит только ПРИ ПЕРВОМ запуске)
-- `vagrant resume`              -- возобновить остановленную VM
+- `vagrant up`                  -- запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
+- `vagrant resume`              -- возобновить работу остановленной виртуальной машины
 - `vagrant provision`           -- произвести провижн принудительно
-- `vagrant reload`              -- restarts vagrant machine, loads new Vagrantfile configuration
-- `vagrant reload --provision`  -- restart the virtual machine and force provisioning
+- `vagrant reload`              -- перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile
+- `vagrant reload --provision`  -- перезапустить виртуальную машину и принудительно выполнить провижн
 
-### Getting into a VM
-- `vagrant ssh`           -- connects to machine via SSH
+### Подключение к VM
+- `vagrant ssh`           -- подключиться к виртуальной машине через SSH
 - `vagrant ssh <boxname>` -- If you give your box a name in your Vagrantfile, you can ssh into it with boxname. Works from any directory.
 
 ### Stopping a VM
