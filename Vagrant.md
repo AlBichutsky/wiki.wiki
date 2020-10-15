@@ -20,7 +20,7 @@ Be sure that you are in the same directory as the Vagrantfile when running these
 
 ### Выключение VM
 - `vagrant halt`        -- остановить машину Vagrant
-- `vagrant suspend`     -- остановить виртуальную машину с сохранением состояния
+- `vagrant suspend`     -- сохранить состояние машины и остановить ее
 
 ### Удаление VM
 - `vagrant destroy`     -- остановить и удалить все следы Vagrant
@@ -34,14 +34,14 @@ Be sure that you are in the same directory as the Vagrantfile when running these
 - `vagrant package`               -- packages a running virtualbox env in a reusable box
 
 ### Создание снэпшотов
--`vagrant snapshot save [options] [vm-name] <name>` -- vm-name is often `default`. Allows us to save so that we can rollback at a later time
+-`vagrant snapshot save [options] [vm-name] <name>` -- vm-name по умолчанию часто `default`. Создать снэпшот для возможности отката состояния. 
 
-### Tips
-- `vagrant -v`                    -- get the vagrant version
-- `vagrant status`                -- outputs status of the vagrant machine
-- `vagrant global-status`         -- outputs status of all vagrant machines
+### Полезные комманды команды
+- `vagrant -v`                    -- вывести версию Vagrant
+- `vagrant status`                -- вывести статус машины Vagrant
+- `vagrant global-status`         -- вывести статус всех машин Vagrant
 - `vagrant global-status --prune` -- same as above, but prunes invalid entries
-- `vagrant provision --debug`     -- use the debug flag to increase the verbosity of the output
+- `vagrant provision --debug`     -- использовать флаг отладки, чтобы увеличить подробность вывода
 - `vagrant push`                  -- yes, vagrant can be configured to [deploy code](http://docs.vagrantup.com/v2/push/index.html)!
 - `vagrant up --provision | tee provision.log`  -- Runs `vagrant up`, forces provisioning and logs all output to a file
 
