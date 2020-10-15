@@ -18,22 +18,22 @@ Be sure that you are in the same directory as the Vagrantfile when running these
 - `vagrant ssh`           -- подключиться к виртуальной машине по SSH
 - `vagrant ssh <boxname>` -- Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
 
-### Stopping a VM
+### Выключение VM
 - `vagrant halt`        -- остановить машину Vagrant
 - `vagrant suspend`     -- остановить виртуальную машину с сохранением состояния
 
-### Cleaning Up a VM
+### Удаление VM
 - `vagrant destroy`     -- остановить и удалить все следы Vagrant
 - `vagrant destroy -f`  -- остановить и удалить все следы Vagrant без подтверждения
 
-### Boxes
-- `vagrant box list`              -- посмотреть список всех установленных vagrant box компьютере
-- `vagrant box add <name> <url>`  -- скачать образ vagrant box на компьютер 
-- `vagrant box outdated`          -- проверить наличие обновлений vagrant box
-- `vagrant boxes remove <name>`   -- удалить box
+### Работа с боксами Vagrant
+- `vagrant box list`              -- посмотреть список всех установленных боксов
+- `vagrant box add <name> <url>`  -- скачать образ бокса на компьютер 
+- `vagrant box outdated`          -- проверить наличие обновлений боксов
+- `vagrant boxes remove <name>`   -- удалить бокс
 - `vagrant package`               -- packages a running virtualbox env in a reusable box
 
-### Saving Progress
+### Создание снэпшотов
 -`vagrant snapshot save [options] [vm-name] <name>` -- vm-name is often `default`. Allows us to save so that we can rollback at a later time
 
 ### Tips
