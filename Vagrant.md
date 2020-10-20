@@ -36,7 +36,7 @@
 ### Создание снэпшотов
 -`vagrant snapshot save [options] [vm-name] <name>` -- vm-name по умолчанию часто `default`. Создать снэпшот для возможности отката состояния. 
 
-### Полезные комманды команды
+### Полезные команды
 - `vagrant -v`                    -- вывести версию Vagrant
 - `vagrant status`                -- вывести статус машины Vagrant
 - `vagrant global-status`         -- вывести статус всех машин Vagrant
@@ -47,7 +47,10 @@
 
 ### Плагины
 - `vagrant plugin install vagrant-hostsupdater` - обновление `/etc/hosts` автоматически при остановке/запуске `Vagrant`  
-- `vagrant plugin install vagrant-vbguest` - дополнение гостевой ОС (необходимо для поддержки двухсторонней синхронизации файлов в реальном времени между хостовой машиной и машиной 'vagrant`)
+- `vagrant plugin install vagrant-vbguest` - дополнение гостевой ОС
+
+### Синхронизация
+- `rsync-auto` -- для принудительной синхронизации папок гостевой машины с хостовой на Windows 10 
 
 ### Notes
 - If you are using [VVV](https://github.com/varying-vagrant-vagrants/vvv/), you can enable xdebug by running `vagrant ssh` and then `xdebug_on` from the virtual machine's CLI.
