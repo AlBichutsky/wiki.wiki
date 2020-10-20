@@ -45,15 +45,16 @@
 - `vagrant push`                  -- yes, vagrant can be configured to [deploy code](http://docs.vagrantup.com/v2/push/index.html)!
 - `vagrant up --provision | tee provision.log`  -- Runs `vagrant up`, forces provisioning and logs all output to a file
 
-### Plugins
-- [vagrant-hostsupdater](https://github.com/cogitatio/vagrant-hostsupdater) : `$ vagrant plugin install vagrant-hostsupdater` to update your `/etc/hosts` file automatically each time you start/stop your vagrant box.
+### Плагины
+- `vagrant plugin install vagrant-hostsupdater` - обновление `/etc/hosts` автоматически при остановке/запуске `Vagrant`  
+- `vagrant plugin install vagrant-vbguest` - дополнение гостевой ОС (необходимо для поддержки двухсторонней синхронизации файлов в реальном времени между хостовой машиной и машиной 'vagrant`)
 
 ### Notes
 - If you are using [VVV](https://github.com/varying-vagrant-vagrants/vvv/), you can enable xdebug by running `vagrant ssh` and then `xdebug_on` from the virtual machine's CLI.
 
 # Примеры 
 
-### Запускаем 2 виртуальные машины с именем `srvansible` и `host01` с выполнением shell-команд на каждой из них.   
+Запускаем 2 виртуальные машины с именем `srvansible` и `host01` с выполнением shell-команд на каждой из них.   
 
 ```
 
