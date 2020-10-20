@@ -50,3 +50,62 @@
 
 ### Notes
 - If you are using [VVV](https://github.com/varying-vagrant-vagrants/vvv/), you can enable xdebug by running `vagrant ssh` and then `xdebug_on` from the virtual machine's CLI.
+
+# Примеры 
+
+### Запускаем 2 виртуальные машины с именем `srvansible` и `host01` с выполнением shell-команд на каждой из них.   
+
+```
+
+Vagrant.configure("2") do |config|
+    
+     config.vm.define "srvansible" do |srvansible|    
+     srvansible.vm.box = "centos/7"
+     srvansible.vm.host_name = "srv-ansible"  # see manual - there config.vm.hostname for ver.2
+     srvansible.vm.network "private_network", ip: "192.168.5.10"
+     srvansible.vm.synced_folder ".", "/vagrant"
+     config.vm.provider "virtualbox" do |vb|
+          vb.name = "srvansible"  
+          vb.gui = true
+          vb.memory = "2024"
+       end
+     
+       srvansible.vm.provision "shell", inline: <<-SHELL    
+
+    mkdir -p ~root/.ssh
+    cp ~vagrant/.ssh/auth* ~root/.ssh    
+    mv /etc/localtime /etc/localtime.bak
+    ln -s /usr/share/zoneinfo/Europe/Moscow /etc/localtime 
+    sed -i "s/SELINUX=enforcing/SELINUX=disabled/" /etc/selinux/config     
+    yum -y install epel-release
+    yum -y install ansible
+
+        SHELL
+    end
+
+    config.vm.define "host01" do |host01|    
+     host01.vm.box = "centos/7"
+     host01.vm.host_name = "host01"  # see manual - there config.vm.hostname for ver.2
+     host01.vm.network "private_network", ip: "192.168.5.20"
+     host01.vm.network "forwarded_port", guest: 8080, host: 8081
+     host01.vm.network "forwarded_port", guest:443, host: 8443
+     host01.vm.synced_folder ".", "/vagrant"
+     host01.vm.provider "virtualbox" do |vb|
+          vb.name = "host01"  
+          vb.gui = true
+          vb.memory = "1024"
+       end
+     
+       host01.vm.provision "shell", inline: <<-SHELL    
+
+    mkdir -p ~root/.ssh
+    cp ~vagrant/.ssh/auth* ~root/.ssh    
+    mv /etc/localtime /etc/localtime.bak
+    ln -s /usr/share/zoneinfo/Europe/Moscow /etc/localtime 
+    sed -i "s/SELINUX=enforcing/SELINUX=disabled/" /etc/selinux/config     
+    yum -y install epel-release
+
+        SHELL
+    end
+end
+```
