@@ -3,8 +3,15 @@
 Команда `vagrant` выведет список всех доступных команд.
 
 ### Создание VM
-- `vagrant init`           -- Инициализировать создание `Vagrantfile` и каталога `./.vagrant` без явного указания бокса (базового образа Vagrant). До запуска Vagrant, необходимо указать образ в `Vagrantfile`.
-- `vagrant init <boxpath>` -- Инициализировать Vagrant с указанием бокса. Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). Когда бокс найден, нужно заменить его имя на boxpath. Например, `vagrant init ubuntu/trusty64`.
+- Инициализировать создание `Vagrantfile` и каталога `./.vagrant` без явного указания бокса (базового образа Vagrant).   
+До запуска Vagrant, необходимо указать образ в `Vagrantfile.`  
+```bash
+vagrant init
+```   
+- Инициализировать Vagrant с указанием бокса. Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). Когда бокс найден, нужно заменить его имя на boxpath. Например, `vagrant init ubuntu/trusty64`.        
+```bash
+vagrant init <boxpath>
+```
 
 ### Запуск VM
 - `vagrant up`                  -- запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
