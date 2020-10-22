@@ -4,43 +4,73 @@
 
 ### Создание VM
 
-```bash 
-vagrant init             # Инициализировать создание `Vagrantfile` и каталога `.vagrant` без указания базового образа (бокса) Vagrant. 
-                         # До запуска Vagrant образ необходимо указать в `Vagrantfile.
+```bash
+# Инициализировать создание Vagrantfile и каталога .vagrant без указания базового образа (бокса) Vagrant. 
+# До запуска Vagrant название образа необходимо указать в Vagrantfile.
+vagrant init             
+```
 
-vagrant init <boxpath>   # Инициализировать Vagrant с указанием бокса. 
-                         # Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). 
-                         # Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
+```bash
+# Инициализировать Vagrant с указанием бокса. 
+# Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). 
+# Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
+vagrant init <boxpath>   
 ```
 
 ### Запуск VM
 ```bash
-vagrant up                   # запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
-vagrant resume               # возобновить работу остановленной виртуальной машины
-vagrant provision            # произвести провижн принудительно
-vagrant reload               # перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile
-vagrant reload --provision   # перезапустить виртуальную машину и принудительно выполнить провижн
+# запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
+vagrant up
+```
+```bash
+# возобновить работу остановленной виртуальной машины                   
+vagrant resume
+```
+```bash
+# произвести провижн принудительно               
+vagrant provision
+```
+```bash
+# перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile            
+vagrant reload
+```
+```bash
+# перезапустить виртуальную машину и принудительно выполнить провижн               
+vagrant reload --provision   
 ```
 
 ### Подключение к VM
 ```bash
-vagrant ssh                  # подключиться к виртуальной машине по SSH
-vagrant ssh <boxname>        # Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. 
-                             # Работает из любого каталога.
-
-vagrant ssh-config [name|id] #  
+# подключиться к виртуальной машине по SSH
+vagrant ssh
+```
+```bash
+# Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
+vagrant ssh <boxname>
+```
+```bash
+#
+vagrant ssh-config [name|id]  
 ```
 
 ### Выключение VM
 ```bash
-vagrant halt                # остановить машину Vagrant
-vagrant suspend             # сохранить состояние машины и остановить ее
+# остановить машину Vagrant
+vagrant halt
+```
+```bash
+# сохранить состояние машины и остановить ее                
+vagrant suspend             
 ```
 
 ### Удаление VM
 ```bash
-vagrant destroy            # остановить и удалить все следы Vagrant
-vagrant destroy -f         # остановить и удалить все следы Vagrant без подтверждения
+# остановить и удалить все следы Vagrant
+vagrant destroy
+```
+```bash
+# остановить и удалить все следы Vagrant без подтверждения            
+vagrant destroy -f         
 ```
 
 ### Работа с образами Vagrant
