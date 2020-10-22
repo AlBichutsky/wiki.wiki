@@ -75,16 +75,34 @@ vagrant destroy -f
 
 ### Работа с образами Vagrant
 ```bash
-vagrant box list              # посмотреть список всех установленных боксов
-vagrant box add <name> <url>  # скачать образ бокса на компьютер 
-vagrant box outdated          # проверить наличие боксов, требующих обновления
-vagrant boxes remove <name>   # удалить бокс
-vagrant package               # packages a running virtualbox env in a reusable box
+# посмотреть список всех установленных боксов
+vagrant box list
+```
+
+```bash
+# скачать образ бокса на компьютер               
+vagrant box add <name> <url>  
+```
+
+```bash
+# проверить наличие боксов, требующих обновления
+vagrant box outdated 
+```
+
+```bash
+# удалить бокс         
+vagrant boxes remove <name>
+```
+
+```bash
+# packages a running virtualbox env in a reusable box   
+vagrant package               
 ```
 
 ### Создание снэпшотов
 ```bash
-vagrant snapshot save [options] [vm-name] <name>  # vm-name по умолчанию часто `default`. Создать снэпшот для возможности отката состояния
+# vm-name по умолчанию часто `default`. Создать снэпшот для возможности отката состояния
+vagrant snapshot save [options] [vm-name] <name>  
 ``` 
 
 ### Полезные команды
