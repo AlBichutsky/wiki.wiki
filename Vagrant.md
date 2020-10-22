@@ -12,6 +12,8 @@
 
 ```bash 
 vagrant init # Инициализировать создание `Vagrantfile` и каталога `.vagrant` без указания базового образа (бокса) Vagrant. До запуска Vagrant образ необходимо указать в `Vagrantfile.
+
+vagrant init <boxpath> # Инициализировать Vagrant с указанием бокса. Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
 ```
 
 ### Запуск VM
