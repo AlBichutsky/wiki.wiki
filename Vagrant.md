@@ -4,29 +4,32 @@
 
 #### Создание VM
 
-| Команда  	| Описание 	|
-|---------	|----------	|
-|```vagrant init```|Инициализировать создание `Vagrantfile` и каталога `.vagrant` без указания базового образа (бокса) Vagrant. До запуска Vagrant образ необходимо указать в `Vagrantfile.`           	|
-| ```vagrant init <boxpath>``` | Инициализировать Vagrant с указанием бокса. Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`.           	|
-|         	|          	|
-
 ```bash 
-vagrant init # Инициализировать создание `Vagrantfile` и каталога `.vagrant` без указания базового образа (бокса) Vagrant. До запуска Vagrant образ необходимо указать в `Vagrantfile.
+vagrant init             # Инициализировать создание `Vagrantfile` и каталога `.vagrant` без указания базового образа (бокса) Vagrant. 
+                         # До запуска Vagrant образ необходимо указать в `Vagrantfile.
 
-vagrant init <boxpath> # Инициализировать Vagrant с указанием бокса. Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
+vagrant init <boxpath>   # Инициализировать Vagrant с указанием бокса. 
+                         # Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). 
+                         # Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
 ```
 
-### Запуск VM
-- `vagrant up`                  -- запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
-- `vagrant resume`              -- возобновить работу остановленной виртуальной машины
-- `vagrant provision`           -- произвести провижн принудительно
-- `vagrant reload`              -- перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile
-- `vagrant reload --provision`  -- перезапустить виртуальную машину и принудительно выполнить провижн
+#### Запуск VM
+```bash
+vagrant up                   # запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
+vagrant resume               # возобновить работу остановленной виртуальной машины
+vagrant provision            # произвести провижн принудительно
+vagrant reload               # перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile
+vagrant reload --provision   # перезапустить виртуальную машину и принудительно выполнить провижн
+```
 
-### Подключение к VM
-- `vagrant ssh`           -- подключиться к виртуальной машине по SSH
-- `vagrant ssh <boxname>` -- Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
-- `vagrant ssh-config [name|id]` -- 
+#### Подключение к VM
+```bash
+vagrant ssh                  # подключиться к виртуальной машине по SSH
+vagrant ssh <boxname>        # Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. 
+                             # Работает из любого каталога.
+
+vagrant ssh-config [name|id] #  
+```
 
 ### Выключение VM
 - `vagrant halt`        -- остановить машину Vagrant
