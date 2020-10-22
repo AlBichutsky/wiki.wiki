@@ -1,5 +1,7 @@
+#### Проверка Docker
 
-#### Узнать версию Docker
-```bash
-docker version
-```
+| Команда 	| Описание 	|
+|---------	|----------	|
+|```docker version```         	|Узнать версию Docker          	|
+| ```docker run debian hello world```        	|          	|
+|         	|          	|
