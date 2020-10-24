@@ -19,10 +19,13 @@ docker version
 # Если локальной копии образа не существует на компьютере, Docker загрузит его из Docker Hub, поместит в работающий контейнер и выполнит команду.
 docker run debian echo "Hello World"
 
-# Запустить командную оболочку shell внутри контейнера debian (-i -- интерактивный сеанс, -t -- терм.устройство tty):
+# Запустить контейнер на основе образа debian и вызвать shell в интерактивном сеансе:
 docker run -i -t debian /bin/bash
-# Запустить контейнер с именем "CONTAINER"
+# Запустить контейнер на основе образа debian с именем хоста "CONTAINER" и вызвать shell в интерактивном сеансе
 docker run -h CONTAINER -i -t debian /bin/bash
+# Запустить контейнер на основе образа debian с именем cowsay и именем хоста cowsay и вызвать shell в интерактивном сеансе
+docker run -it --name cowsay --hostname cowsay debain bash
+
 ```
 
 #### Удаление контейнеров
