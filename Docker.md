@@ -23,6 +23,14 @@ docker run debian echo "Hello World"
 docker run -i -t debian /bin/bash
 # Запустить контейнер с именем "CONTAINER"
 docker run -h CONTAINER -i -t debian /bin/bash
+```
+
+#### Удаление контейнеров
+```bash
+# Удалить контейнер с именем inspiring_ganguly
+docker rm inspiring_ganguly
+# Удалить все остановленные контейнеры с УДАЛЕНИЕМ томов
+docker rm -v $(docker ps -aq -f status=exited)
 
 ```
 
