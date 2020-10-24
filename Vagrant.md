@@ -8,9 +8,7 @@
 # Инициализировать создание Vagrantfile и каталога .vagrant без указания базового образа (бокса) Vagrant. 
 # До запуска Vagrant название образа необходимо указать в Vagrantfile.
 vagrant init             
-```
 
-```bash
 # Инициализировать Vagrant с указанием бокса. 
 # Для его поиска необходимо перейти в [хранилище базовых образов Vagrant](https://app.vagrantup.com/boxes/search). 
 # Когда бокс найден, нужно заменить его имя на `boxpath`. Например, `Vagrant init ubuntu/trusty64`
@@ -21,20 +19,16 @@ vagrant init <boxpath>
 ```bash
 # запустить Vagrant (провижн выполняется только ПРИ ПЕРВОМ запуске)
 vagrant up
-```
-```bash
+
 # возобновить работу остановленной виртуальной машины                   
 vagrant resume
-```
-```bash
+
 # произвести провижн принудительно               
 vagrant provision
-```
-```bash
+
 # перезапустить машину Vagrant, загружает новую конфигурацию из Vagrantfile            
 vagrant reload
-```
-```bash
+
 # перезапустить виртуальную машину и принудительно выполнить провижн               
 vagrant reload --provision   
 ```
@@ -43,12 +37,10 @@ vagrant reload --provision
 ```bash
 # подключиться к виртуальной машине по SSH
 vagrant ssh
-```
-```bash
+
 # Если указано имя виртуальной машины в Vagrantfile, то можно указать при подключении boxname. Работает из любого каталога.
 vagrant ssh <boxname>
-```
-```bash
+
 #
 vagrant ssh-config [name|id]  
 ```
@@ -57,8 +49,7 @@ vagrant ssh-config [name|id]
 ```bash
 # остановить машину Vagrant
 vagrant halt
-```
-```bash
+
 # сохранить состояние машины и остановить ее                
 vagrant suspend             
 ```
@@ -67,8 +58,7 @@ vagrant suspend
 ```bash
 # остановить и удалить все следы Vagrant
 vagrant destroy
-```
-```bash
+
 # остановить и удалить все следы Vagrant без подтверждения            
 vagrant destroy -f         
 ```
@@ -77,24 +67,16 @@ vagrant destroy -f
 ```bash
 # посмотреть список всех установленных боксов
 vagrant box list
-```
 
-```bash
 # скачать образ бокса на компьютер               
 vagrant box add <name> <url>  
-```
 
-```bash
 # проверить наличие боксов, требующих обновления
 vagrant box outdated 
-```
 
-```bash
 # удалить бокс         
 vagrant boxes remove <name>
-```
 
-```bash
 # packages a running virtualbox env in a reusable box   
 vagrant package               
 ```
@@ -107,23 +89,40 @@ vagrant snapshot save [options] [vm-name] <name>
 
 ### Полезные команды
 ```bash
-vagrant -v                      # вывести версию Vagrant
-vagrant status                  # вывести статус машины Vagrant
-vagrant global-status           # вывести статус всех машин Vagrant
-vagrant global-status --prune   # same as above, but prunes invalid entries
-vagrant provision --debug       # использовать флаг отладки, чтобы увеличить подробность вывода
-vagrant push                    # yes, vagrant can be configured to [deploy code](http://docs.vagrantup.com/v2/push/index.html)!
-vagrant up --provision | tee provision.log` # Runs `vagrant up`, forces provisioning and logs all output to a file
+# вывести версию Vagrant
+vagrant -v  
+    
+# вывести статус машины Vagrant                
+vagrant status          
+        
+# вывести статус всех машин Vagrant
+vagrant global-status        
+   
+# same as above, but prunes invalid entries
+vagrant global-status --prune   
+
+# использовать флаг отладки, чтобы увеличить подробность вывода
+vagrant provision --debug    
+  
+# yes, vagrant can be configured to [deploy code](http://docs.vagrantup.com/v2/push/index.html)!
+vagrant push    
+                
+# Runs `vagrant up`, forces provisioning and logs all output to a file
+vagrant up --provision | tee provision.log` 
 ```
-### Плагины
+### Установка плагинов
 ```bash
-vagrant plugin install vagrant-hostsupdater  # обновление `/etc/hosts` автоматически при остановке/запуске `Vagrant`  
-vagrant plugin install vagrant-vbguest  # дополнение гостевой ОС
+# обновление `/etc/hosts` автоматически при остановке/запуске `Vagrant`
+vagrant plugin install vagrant-hostsupdater    
+
+# дополнение гостевой ОС
+vagrant plugin install vagrant-vbguest  
 ```
 
 ### Синхронизация
 ```bash
-rsync-auto  # принудительная синхронизация папок гостевой машины с хостовой (актуально для Windows)
+# принудительная синхронизация папок гостевой машины с хостовой (актуально для Windows)
+rsync-auto  
 ``` 
 
 ### Notes
