@@ -62,4 +62,28 @@ docker logs inspiring_ganguly
 
 ```
 
-
+#### Создание образа
+Создать из контейнера с именем cowsay образ с именем cowsayimage (с сохранением в репозиторий test)
+```bash
+docker commit cowsay test/cowsayimage
+```
+#### Создание образа из Dockerfile
+Создаем файл Dockerfile
+```bash
+mkdir cowsay
+cd cowsay
+touch Dockerfile
+```
+Добавляем в него содержимое (указываем базовый образ и производимые команды)
+```
+FROM debian
+RUN apt-get update && apt-get install -y cowsay fortune
+```
+Создаем образ
+```bash
+docker build -t test/cowsay-dockerfile .
+```
+После создания образа можно запустить контейнер и выполнить программу
+```
+docker run test/cowsay-dockerfile /usr/games/cowsay "Moo"
+```
