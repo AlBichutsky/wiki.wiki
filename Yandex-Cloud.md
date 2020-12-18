@@ -7,15 +7,15 @@ ssh-keygen -t rsa -f ~/.ssh/appuser -C appuser -P ""
 ```bash
 ssh -i ~/.ssh/appuser appuser@<Публичный IPv4>
 ```
-Настраиваем SSH agent forwarding для подключения к машине в закрытой сети через машину с публичным IP
+Настраиваем SSH agent forwarding на локальной машине для подключения к VM Yandex Cloud во внутренней сети
 ```bash
-# запускаем ssh-agent
+# запускаем ssh-agent на локальной машине
 eval `ssh-agent -s`
 # проверяем добавленные ключи
 ssh-add -L
 # добавим приватный ключ в ssh-агент авторизации
 ssh-add ~/.ssh/appuser
-# Подключаемся к удаленному хосту используя ssh agent forwarding
+# Подключаемся к удаленному хосту с внешним ip используя ssh agent forwarding
 ssh -i ~/.ssh/appuser -A appuser@<Публичный IPv4>
 # Теперь можно подключиться к машине во внутренней сети
 ssh <Внутренний IP>
