@@ -1,5 +1,5 @@
 Генерация приватного и публичного ключа.  
-Содержимое публичного ключа добавляем на yandex cloud
+Содержимое публичного ключа добавляем на VM yandex cloud
 ```bash
 ssh-keygen -t rsa -f ~/.ssh/appuser -C appuser -P ""
 ```
