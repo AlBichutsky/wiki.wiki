@@ -1,22 +1,51 @@
-Генерация приватного и публичного ключа.  
+### Генерация приватного и публичного ключа.  
 Содержимое публичного ключа добавляем на VM
 ```bash
-ssh-keygen -t rsa -f ~/.ssh/appuser -C appuser -P ""
+ssh-keygen -t rsa -f ~/.ssh/clouduser -C clouduser -P ""
 ```
-Подключение к консоли yandex cloud  
+### Подключение к консоли  
 ```bash
-ssh -i ~/.ssh/appuser appuser@<Публичный IPv4>
+ssh -i ~/.ssh/clouduser clouduser@<Публичный IPv4>
 ```
-Настраиваем SSH agent forwarding на локальной машине для подключения к VM во внутренней сети через bastion-хост
+### Использование SSH agent forwarding для подключения к VM во внутренней сети через бастион хост
 ```bash
 # запускаем ssh-agent на локальной машине
 eval `ssh-agent -s`
 # проверяем добавленные ключи
 ssh-add -L
 # добавим приватный ключ в ssh-агент авторизации
-ssh-add ~/.ssh/appuser
-# Подключаемся к bastion-хосту с внешним ip используя ssh agent forwarding
-ssh -i ~/.ssh/appuser -A appuser@<Публичный IPv4>
-# Теперь можно подключиться с bastion-хоста к машине во внутренней сети
+ssh-add ~/.ssh/clouduser
+# Подключаемся к bastion-хосту с внешним ip
+ssh -i ~/.ssh/clouduser -A clouduser@<Публичный IPv4>
+# С него можно подключиться к машине во внутренней сети
 ssh <Внутренний IP>
+```
+### Настройка подключения к хосту во внутренней сети через бастион-хост (рекомендуемый способ)
+На локальной машине создаем файл конфигурации для ssh:
+```bash
+mkdir ~/.ssh/config
+chmod 600 ~/.ssh/config
+```
+Добавляем в него строчки:
+```
+# bastion host
+Host bastionserver
+   HostName <public IPv4>
+   User clouduser
+   IdentityFile ~/.ssh/clouduser
+
+# host in internal network
+Host host1
+   HostName <internal IPv4>
+   User clouduser
+   IdentityFile ~/.ssh/clouduser
+   ProxyJump bastionserver
+```
+Теперь можем подключаться к хосту во внутренней сети через бастион хост:
+```bash
+ssh host1
+```
+Подключаемся к бастион хосту:
+```bash
+ssh bastion-server
 ```
