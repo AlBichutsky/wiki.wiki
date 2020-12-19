@@ -7,7 +7,7 @@ ssh-keygen -t rsa -f ~/.ssh/clouduser -C clouduser -P ""
 ```bash
 ssh -i ~/.ssh/clouduser clouduser@<Публичный IPv4>
 ```
-### Использование SSH agent forwarding для подключения к VM во внутренней сети через бастион хост
+### Использование SSH agent forwarding для подключения к хосту во внутренней сети через бастион хост
 ```bash
 # запускаем ssh-agent на локальной машине
 eval `ssh-agent -s`
