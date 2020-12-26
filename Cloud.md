@@ -49,3 +49,10 @@ ssh host1
 ```bash
 ssh bastion-server
 ```
+### Проверка Yandex CLI после установки и инициализации
+```
+yc config list  
+yc config listtoken 
+yc config profile list
+```
+
