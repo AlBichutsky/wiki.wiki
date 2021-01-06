@@ -56,3 +56,9 @@ yc config listtoken
 yc config profile list
 ```
 
+```
+yc compute instance list
+yc compute image list
+yc config list
+```
+
