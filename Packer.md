@@ -9,7 +9,7 @@ unzip packer_1.3.3_linux_amd64.zip
 # копируем бинарник в путь, указанный в переменной $PATH
 sudo mv packer /usr/local/bin
 # проверяем запуск
-packer version
+packer -v
 ```
 ### Пример шаблона для сборки образа Ubuntu в Yandex Cloud
 
