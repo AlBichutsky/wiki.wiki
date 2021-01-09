@@ -56,9 +56,12 @@ yc config listtoken
 yc config profile list
 ```
 
+### Посмотреть созданные инстансы ВМ
 ```
 yc compute instance list
+```
+### Посмотреть собранные пользовательские образы
+```
 yc compute image list
-yc config list
 ```
 
