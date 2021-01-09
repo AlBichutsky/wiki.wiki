@@ -70,6 +70,6 @@ packer validate -var-file=variables.json ubuntu16.json
 ### Сборка образа
 
 ```bash
-В процессе сборки будет создана новая ВМ, сеть и т.д., при завершении они удалятся.
+# В процессе будет создана новая ВМ, сеть и т.д., после снятия образа они удалятся.
 packer build -var-file=variables.json ubuntu16.json
 ```
