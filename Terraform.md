@@ -19,4 +19,7 @@ terraform apply
 
 # Найти нужный атрибут (например внешний IP-адрес) после создания инстанса
 terraform show | grep nat_ip_address
+
+# Удаление
+terraform destroy
 ```
