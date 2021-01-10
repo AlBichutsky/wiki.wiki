@@ -22,4 +22,7 @@ terraform show | grep nat_ip_address
 
 # Удаление
 terraform destroy
+
+# Пересоздать инфраструктуру при следующем запуске
+terraform taint yandex_compute_instance.app
 ```
