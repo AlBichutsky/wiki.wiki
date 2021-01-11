@@ -55,14 +55,13 @@ yc config list
 yc config listtoken 
 yc config profile list
 ```
-
-### Посмотреть созданные инстансы ВМ
-```
+```bash
+# посмотреть созданные инстансы ВМ
 yc compute instance list
-```
-### Посмотреть пользовательские образы
-```
+# посмотреть пользовательские образы
 yc compute image list
+# посмотреть подсети
+yc vpc subnet list
 ```
 ### Создание инстанса из пользовательского образа:
 ```bash
