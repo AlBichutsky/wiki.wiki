@@ -5,3 +5,8 @@ $ cat output.log
 {timestamp: '2020-12-31 00:00:00', message: 'I want to be a json message!'}
 {timestamp: '2020-12-31 00:00:00', message: 'I also want to be a json message!'}
 ```
+
+### Проверка выполнения скрипта для отладки
+```bash
+bash -x scriptname.sh
+```
