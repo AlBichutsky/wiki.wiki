@@ -10,6 +10,8 @@ touch requirements.txt
 # ansible>=2.4
 pip install -r requirements.txt
 ansible --version
+# удалить ansible
+pip uninstall ansible
 ```
 
 
