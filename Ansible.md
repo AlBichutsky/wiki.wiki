@@ -4,10 +4,11 @@
 sudo dnf install python2
 # проверяем версию
 python2.7 --version
+# создаем файл
 touch requirements.txt
+# с содержимым:
 ansible>=2.4
 pip install -r requirements.txt
-
 ```
 
 
