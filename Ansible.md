@@ -9,6 +9,7 @@ touch requirements.txt
 # с содержимым:
 # ansible>=2.4
 pip install -r requirements.txt
+ansible --version
 ```
 
 
