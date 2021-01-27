@@ -1,4 +1,6 @@
-### Установка через pip
+### Установка
+
+С помощью pip
 ```bash
 # устанавливаем python 2.7
 sudo dnf install python2
@@ -12,6 +14,11 @@ pip install -r requirements.txt
 ansible --version
 # удалить ansible
 pip uninstall ansible
+```
+
+С помощью yum
+```bash
+sudo yum install ansible
 ```
 
 
