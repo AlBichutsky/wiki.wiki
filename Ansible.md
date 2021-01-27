@@ -59,6 +59,8 @@ ansible myhost -m ping
 ansible webservers -m ping
 ```
 
+
+
 ***
 
 ### Ad-hoc команды
@@ -77,6 +79,11 @@ ansible myhost -m setup
 Получение фактов от хоста с использованием фильтра:
 ```bash
 ansible myhost -m setup -a 'filter=ansible_eth*'
+```
+
+Получить значение аптайм
+```bash
+ansible dbserver -m command -a uptime
 ```
 
 ***
