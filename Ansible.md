@@ -1,3 +1,16 @@
+### Установка через pip
+```bash
+# устанавливаем python 2.7
+sudo dnf install python2
+# проверяем версию
+python2.7 --version
+touch requirements.txt
+ansible>=2.4
+pip install -r requirements.txt
+
+```
+
+
 ### Указание файла реестра (inventory)
 Указываем в файле реестра `hosts` имя хоста и параметры соединения с ним (публичный ssh-ключ уже сгенерирован и скопирован на `myhost`).  
 Файл должен находится в текущем каталоге.   
