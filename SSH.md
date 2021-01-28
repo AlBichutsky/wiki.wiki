@@ -46,9 +46,9 @@ chmod 600 ~/.ssh/id_rsa
 ```
 Пробуем подключиться с клиента на сервер:  
 ```bash
-ssh vagrant@<ip-адрес>
+ssh username@<ip-адрес>
 # или так
-ssh -i C:\Users\vagrant\.ssh\id_rsa vagrant@<ip-адрес>
+ssh -i C:\Users\vagrant\.ssh\id_rsa username@<ip-адрес>
 ```
 
 ## Копирование по SSH
