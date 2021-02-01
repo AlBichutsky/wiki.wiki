@@ -20,11 +20,14 @@ terraform apply
 # Найти нужный атрибут (например внешний IP-адрес) после создания инстанса
 terraform show | grep nat_ip_address
 
-# Удаление
+# Удалить инфраструктуру
 terraform destroy
 
 # Пересоздать инфраструктуру при следующем применении изменений
 terraform taint yandex_compute_instance.app
 # Далее можно проверить изменения
 terraform plan
+
+# Отредактировать конфигурационные файлы (terraform сделает автоматически)
+terraform fmt
 ```
