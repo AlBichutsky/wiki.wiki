@@ -91,13 +91,13 @@ ansible dbserver -m command -a uptime
 
 ```bash
 # выполнить playbook
-ansible-playbook playbook_name.yml
+ansible-playbook reddit_app.yml
 
-# проверить и выполнить таски playbook с тэгом app-tag на хостах группы app
+# проверить и выполнить таски на хостах группы app с тэгом app-tag
 ansible-playbook reddit_app.yml --check --limit app --tags app-tag
 ansible-playbook reddit_app.yml --limit app --tags app-tag
 
-# проверить запуск playbook на хостах группы db 
+# проверить выполнение тасков на хостах группы db 
 ansible-playbook reddit_app.yml --check --limit db
 ``` 
 
