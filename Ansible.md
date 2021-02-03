@@ -88,11 +88,18 @@ ansible dbserver -m command -a uptime
 ***
 
 ### Запуск `playbook`
-Выполняем сценарий:
+
 ```bash
-ansible-playbook name_of_playbook.yml
+# выполнить playbook
+ansible-playbook playbook_name.yml
+
+# проверить и выполнить таски playbook с тэгом app-tag на хостах группы app
+ansible-playbook reddit_app.yml --check --limit app --tags app-tag
+ansible-playbook reddit_app.yml --limit app --tags app-tag
+
+# проверить запуск playbook на хостах группы db 
+ansible-playbook reddit_app.yml --check --limit db
 ``` 
-***
 
 ### Чтение документации по модулям Ansible  
 Ansible поставляется с утилитой командной строки `ansible-doc`, которая выводит документацию по модулям.  
