@@ -107,3 +107,14 @@ Ansible поставляется с утилитой командной стро
 ```bash
 ansible-doc yum
 ```
+
+### Ansible Vault
+
+```bash
+# Зашифровать файлы
+ansible-vault encrypt environments/prod/credentials.yml
+# Запустить плейбук с запросом пароля для расшифровки файлов
+ansible-playbook someplaybook.yml --ask-vault-pass
+
+Дляредактированияпеременныхнужноиспользоватькоманду ansible-vault edit <file>Адлярасшифровки:ansible-vault decrypt <file>
+```
