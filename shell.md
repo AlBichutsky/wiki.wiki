@@ -10,3 +10,18 @@ $ cat output.log
 ```bash
 bash -x scriptname.sh
 ```
+
+### Cut strings
+
+```bash
+InputVar="ABC SDFSG XYZ.AFGAJK JKK"
+
+$ echo "$InputVar" | cut -d ' ' -f 3
+XYZ.AFGAJK
+$ echo "$InputVar" | awk '/\./' RS=' '
+XYZ.AFGAJK
+$ echo "$InputVar" | awk '{for(i=1;i<=NF;i++) if(match($i,"\\.")) print $i}'
+XYZ.AFGAJK
+$ echo "$InputVar" | sed -n 's/.* \([^ .]*[.][^ .]*\) .*/\1/p'
+XYZ.AFGAJK
+```
