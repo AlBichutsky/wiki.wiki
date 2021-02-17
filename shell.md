@@ -578,4 +578,6 @@ This file will also available in other languages:
   Italian     - (pending)
   Portuguese  - http://sed.sourceforge.net/sed1line_pt-BR.html
   Spanish     - (pending)
+
+Forked from un33k/sed cheatsheet
 ```
