@@ -1,11 +1,11 @@
-#### Найти в директории файлы, содержащие определённый текст
+## Grep
 
 ```bash
 # grep -Pri Search_Term path_to_directory
 # пример
 $ grep -Pri "John" .
 ```
-#### Find
+## Find
 
 ```bash
 # List of cheatsheet for linux find.
@@ -106,7 +106,7 @@ find . -type f -name "*html" | pax -w -f jw-htmlfiles.tar
 # (see http://alvinalexander.com/blog/post/linux-unix/using-pax-instead-of-tar)
 ```
 
-#### sed
+## Sed
 
 ```bash
 FILE SPACING:
