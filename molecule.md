@@ -55,10 +55,13 @@ $ No broken requirements found.
 ```bash
 # Переходим в каталог с ролью ansible
 cd ansible/roles/db
+
 # Инициализируем сценарий для готовой роли db с помощью vagrant
 molecule init scenario default --role-name db --driver-name vagrant
+
 # Создаем ВМ для проверки роли
 molecule create
+
 # Проверяем название ВМ
 molecule list
 
