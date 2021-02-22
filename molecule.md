@@ -50,7 +50,24 @@ python3.6 -m pip check
 $ No broken requirements found.
 ```
 
-Инициализация сценария для готовой роли
-```
+Комманды molecule:
+
+```bash
+# Переходим в каталог с ролью ansible
+cd ansible/roles/db
+# Инициализируем сценарий для готовой роли db с помощью vagrant
 molecule init scenario default --role-name db --driver-name vagrant
+# Создаем ВМ для проверки роли
+molecule create
+# Проверяем название ВМ
+molecule list
+$ [root@alexhome db]# molecule list
+INFO     Running default > list
+                ╷             ╷                  ╷               ╷         ╷            
+  Instance Name │ Driver Name │ Provisioner Name │ Scenario Name │ Created │ Converged  
+╶───────────────┼─────────────┼──────────────────┼───────────────┼─────────┼───────────╴
+  instance      │ vagrant     │ ansible          │ default       │ true    │ false     
+
+# Пробуем
+
 ```
