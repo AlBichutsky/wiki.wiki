@@ -61,13 +61,14 @@ molecule init scenario default --role-name db --driver-name vagrant
 molecule create
 # Проверяем название ВМ
 molecule list
-$ [root@alexhome db]# molecule list
+
 INFO     Running default > list
                 ╷             ╷                  ╷               ╷         ╷            
   Instance Name │ Driver Name │ Provisioner Name │ Scenario Name │ Created │ Converged  
 ╶───────────────┼─────────────┼──────────────────┼───────────────┼─────────┼───────────╴
   instance      │ vagrant     │ ansible          │ default       │ true    │ false     
 
-# Пробуем
+# Подключиться к ВМ с именем instance
+molecule login -h instance
 
 ```
