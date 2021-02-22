@@ -37,5 +37,5 @@ $ No broken requirements found.
 INIT
 
 ```
-molecule init scenario default --role-name db -d vagrant
+molecule init scenario default --role-name db --driver-name vagrant
 ```
