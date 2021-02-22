@@ -9,21 +9,26 @@ testinfra>=1.10
 python-vagrant>=0.5.15
 ```
 
-Установка
 ```bash
+# Установка
 python3.6 -m pip install -r requirements.txt 
-```
-Удаление
-```bash
+# Удаление (при необходимости)
 python3.6 -m pip uninstall -r requirements.txt 
 ```
 
-На моей машине в centOS7 `pip3.6` устанавливает бинарники в `/usr/local/bin`, поэтому добавил его в переменную `$PATH`.  
-Устанавливаем доп.пакеты для `molecule`.  
+На моей машине в centOS7 бинарники для `python3.6` устанавливаются через `pip` в `/usr/local/bin`, поэтому добавил путь в переменную `$PATH`.  Все пакеты будем использовать для версии 3.6. (более свежая версия)
+Важно: бинарники для python2.7 устанавливаются через `pip` в `/usr/bin` (более приоритетно), поэтому, чтобы не было конфликтов удалим данные пакеты, чтобы к ним не обращаться. Если имеются другие верси `pip` < 3.6, то их также рекомендуется удалить:
 
-```
-python -m pip install --user "molecule[docker,lint]"  
-python -m pip install "molecule-vagrant"
+```bash
+python -m pip uninstall -r requirements.txt
+python2.7 -m pip uninstall -r requirements.txt
+``` 
+
+Установка доп.пакетов для `molecule`.  
+
+```bash
+python3.6 -m pip install --user "molecule[docker,lint]"  
+python3.6 -m pip install "molecule-vagrant"
 ```
 
 Проверить установленные пакеты в pip на предмет удволетворяемых зависимостей:
@@ -34,7 +39,6 @@ $ No broken requirements found.
 ```
 
 
-INIT
 
 ```
 molecule init scenario default --role-name db --driver-name vagrant
