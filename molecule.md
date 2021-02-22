@@ -71,4 +71,25 @@ INFO     Running default > list
 # Подключиться к ВМ с именем instance
 molecule login -h instance
 
+# Применить плейбук (converge.yml), в котором вызывается роль к созданному хосту
+molecule converge
+
+# Запустить тесты через testinfra (в `molecule.yml` указазано `name: test-infra`):
+molecule verify
+
+INFO     default scenario test matrix: verify
+INFO     Running default > verify
+INFO     Executing Testinfra tests found in /home/devops-course/11-ansible4/AlBichutsky_infra/ansible/roles/db/molecule/default/tests/...
+============================= test session starts ==============================
+platform linux -- Python 3.6.8, pytest-6.2.2, py-1.10.0, pluggy-0.13.1
+rootdir: /
+plugins: testinfra-6.1.0
+collected 2 items
+
+molecule/default/tests/test_default.py ..                                [100%]
+
+============================== 2 passed in 3.02s ===============================
+INFO     Verifier completed successfully.
+
+
 ```
