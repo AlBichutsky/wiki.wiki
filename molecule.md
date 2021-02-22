@@ -21,7 +21,10 @@ python3.6 -m pip uninstall -r requirements.txt
 
 ```bash
 python -m pip uninstall -r requirements.txt
+python2 -m pip uninstall -r requirements.txt
 python2.7 -m pip uninstall -r requirements.txt
+python3 -m pip uninstall -r requirements.txt
+python-3.6 -m pip uninstall -r requirements.txt
 ``` 
 
 Установка доп.пакетов для `molecule`.  
@@ -31,6 +34,15 @@ python3.6 -m pip install --user "molecule[docker,lint]"
 python3.6 -m pip install "molecule-vagrant"
 ```
 
+Выяснилось, что в новой версии уже не используется пакеты `testinfra`, `pytest'.   
+Вместо них надо использовать `pytest-testinfra`
+
+```bash
+python3.6 -m pip uninstall "pytest"
+python3.6 -m pip uninstall "testinfra"
+python3.6 -m pip install "pytest-testinfra"
+```
+
 Проверить установленные пакеты в pip на предмет удволетворяемых зависимостей:
 
 ```bash
@@ -38,8 +50,7 @@ python3.6 -m pip check
 $ No broken requirements found.
 ```
 
-
-
+Инициализация сценария для готовой роли
 ```
 molecule init scenario default --role-name db --driver-name vagrant
 ```
