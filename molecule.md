@@ -20,11 +20,22 @@ python3.6 -m pip install -r requirements.txt
 python3.6 -m pip install -r requirements.txt 
 ```
 
-В centOS7 python3.7 устанавливает бинарники в /usr/local/bin`, поэтому добавил его в переменную $PATH
+На моей машине в centOS7 pip3.6 устанавливает бинарники в `/usr/local/bin`, поэтому добавил его в переменную $PATH
 
+Устанавливаем доп.пакеты для `molecule`
 
+```
 python -m pip install --user "molecule[docker,lint]"  
 python -m pip install "molecule-vagrant"
+```
+
+Проверить установленные пакеты в pip на предмет удволетворяемых зависимостей:
+
+```bash
+python3.6 -m pip check
+$ No broken requirements found.
+```
+
 
 INIT
 
