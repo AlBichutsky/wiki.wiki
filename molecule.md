@@ -91,5 +91,6 @@ molecule/default/tests/test_default.py ..                                [100%]
 ============================== 2 passed in 3.02s ===============================
 INFO     Verifier completed successfully.
 
-
+# Выполнить тестирование экземпляра
+molecule test
 ```
