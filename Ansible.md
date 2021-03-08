@@ -118,3 +118,14 @@ ansible-playbook someplaybook.yml --ask-vault-pass
 
 Дляредактированияпеременныхнужноиспользоватькоманду ansible-vault edit <file>Адлярасшифровки:ansible-vault decrypt <file>
 ```
+
+### Playbooks
+
+Регистрация и вывод переменной
+```yml
+- name: print to stdout
+  command: echo "hello"
+  register: hello
+
+- debug: msg="{{ hello.stdout }}"
+```
