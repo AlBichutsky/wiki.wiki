@@ -84,7 +84,7 @@ resource "yandex_compute_instance" "vm-app" {
 }
 ```
 
-###  Получить IP-адреса и имена создаваемых инстансов через terraform:
+###  Получить IP-адреса и имена создаваемых инстансов в процессе выполнения terraform:
 
 ```
 inst-name = yandex_compute_instance.docker.*.name
