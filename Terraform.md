@@ -1,4 +1,5 @@
-Установка
+Установка 
+
 ```bash
 cd ~
 wget https://releases.hashicorp.com/terraform/0.14.4/terraform_0.14.4_linux_amd64.zip
@@ -32,7 +33,7 @@ terraform plan
 terraform fmt
 ```
 
-### Пример файла `main.yml`
+### Создание инстансов с генерирование файла инвентори для ansible 
 
 ```yml
 provider "yandex" {
@@ -81,6 +82,13 @@ resource "yandex_compute_instance" "vm-app" {
   filename = "../ansible/inventory.ini"
 
 }
+```
+
+###  Получить IP-адреса и имена создаваемых инстансов через terraform:
+
+```
+inst-name = yandex_compute_instance.docker.*.name
+inst-ip = yandex_compute_instance.docker.*.network_interface.0.nat_ip_address
 ```
 
 ### Ansible-провижинг
